@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Untitled Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clearing — a quieter place to land</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,20 +24,16 @@
       --mono: 'IBM Plex Mono', monospace;
       --radius: 14px;
 
-      /* ---- HERO BACKGROUND IMAGE ----
-         Swap this URL for your own image, or leave blank/comment out
-         the background-image line in .hero to go back to plain color. */
       --hero-image: url('https://images.unsplash.com/photo-1787442218151-76427360a6f1?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-      --hero-overlay: linear-gradient(180deg, rgba(22,48,43,0.55) 0%, rgba(22,48,43,0.78) 55%, rgba(22,48,43,0.92) 100%);
+      --hero-overlay: linear-gradient(180deg, rgba(10,20,18,0.72) 0%, rgba(10,20,18,0.82) 55%, rgba(10,20,18,0.94) 100%);
     }
 
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       min-height: 100%;
-      /* Matches the page background so there's no visible seam/bar
-         above the floating card on wider viewports. */
       background: var(--mist);
+      scroll-padding-top: env(safe-area-inset-top, 0px);
     }
     body {
       margin: 0;
@@ -47,13 +43,8 @@
       color: var(--pine);
       -webkit-font-smoothing: antialiased;
       min-height: 92vh;
-      max-width: 1180px;
-      margin: 4vh auto;
-      border: 1px solid rgba(211,219,214,0.95);
-      border-radius: 22px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      box-shadow: 0 28px 90px rgba(0,0,0,0.34);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     a { color: inherit; }
     img { max-width: 100%; display: block; }
@@ -71,6 +62,7 @@
       background: rgba(243,246,244,0.9);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top, 0px);
     }
     .nav {
       display: flex;
@@ -97,7 +89,7 @@
     }
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 26px;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -117,6 +109,7 @@
       padding: 9px 16px;
       border-radius: 100px;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     /* ---- HERO ---- */
@@ -129,8 +122,7 @@
       background-image: var(--hero-image);
       background-size: cover;
       background-position: center;
-      isolation: isolate; /* keeps the ::before overlay contained */
-      border-radius: 22px 22px 0 0;
+      isolation: isolate;
       overflow: hidden;
     }
     .hero::before {
@@ -152,14 +144,14 @@
     .eyebrow {
       font-family: var(--mono);
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--mint);
       margin: 0 0 18px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
+    .hero .eyebrow { color: #8FE0C8; }
     .eyebrow::before {
       content: "";
       width: 5px;
@@ -170,22 +162,20 @@
     }
     h1 {
       font-family: var(--display);
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      line-height: 1.08;
+      font-size: clamp(2.4rem, 5.6vw, 4rem);
+      line-height: 1.14;
       font-weight: 600;
       letter-spacing: -0.01em;
       margin: 0 0 26px;
-      color: var(--mist);
-    }
-    h1 em {
-      font-style: italic;
-      color: var(--mint);
+      color: #FFFFFF;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.45);
     }
     .hero p.lede {
       font-size: 1.18rem;
-      color: var(--mist-dim);
+      color: #F1F5F3;
       max-width: 48ch;
       margin: 0 auto 40px;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.35);
     }
     .hero-actions {
       display: flex;
@@ -212,10 +202,10 @@
     .btn-primary:hover { background: #3f8873; transform: translateY(-1px); }
     .btn-ghost {
       background: transparent;
-      color: var(--mist);
-      border: 1.5px solid rgba(243,246,244,0.5);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255,255,255,0.6);
     }
-    .btn-ghost:hover { border-color: var(--mist); transform: translateY(-1px); }
+    .btn-ghost:hover { border-color: #FFFFFF; transform: translateY(-1px); }
 
     .hero-meta {
       display: flex;
@@ -223,23 +213,21 @@
       flex-wrap: wrap;
       justify-content: center;
       padding-top: 36px;
-      border-top: 1px solid rgba(243,246,244,0.2);
+      border-top: 1px solid rgba(255,255,255,0.25);
       width: 100%;
     }
-    .hero-meta .stat {
-      text-align: center;
-    }
+    .hero-meta .stat { text-align: center; }
     .hero-meta .stat .num {
       font-family: var(--mono);
-      font-size: 1.5rem;
-      color: var(--mint);
+      font-size: 1.4rem;
+      color: #8FE0C8;
       display: block;
       margin-bottom: 4px;
     }
     .hero-meta .stat .label {
       font-size: 0.8rem;
-      color: var(--mist-dim);
-      letter-spacing: 0.02em;
+      color: #E7EEEB;
+      letter-spacing: 0.01em;
     }
 
     section { padding: 76px 0; }
@@ -249,10 +237,11 @@
       border-bottom: 1px solid var(--line);
     }
     .section-head { max-width: 62ch; margin-bottom: 44px; }
-    .section-head .eyebrow { margin-bottom: 12px; }
+    .section-head .eyebrow { margin-bottom: 12px; color: var(--mint-soft); }
+    section:not(.hero) .eyebrow { color: var(--mint); }
     h2 {
       font-family: var(--display);
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
       font-weight: 600;
       letter-spacing: -0.01em;
       margin: 0 0 12px;
@@ -282,7 +271,7 @@
     }
     .info-card h3 {
       font-family: var(--display);
-      font-size: 1.14rem;
+      font-size: 1.12rem;
       margin: 0 0 8px;
     }
     .info-card p {
@@ -293,45 +282,25 @@
 
     .split {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
       align-items: stretch;
     }
-    .list-panel,
     .panel {
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 28px;
     }
-    .list-panel ul {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--pine-soft);
-      line-height: 1.9;
-      font-size: 0.95rem;
+    .panel h3 {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 12px;
     }
-    .stat-stack {
-      display: grid;
-      gap: 16px;
-    }
-    .metric {
-      padding: 22px 18px;
-      background: var(--mist);
-      border-radius: 14px;
-      border: 1px solid var(--line);
-    }
-    .metric .num {
-      font-family: var(--mono);
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
-      color: var(--mint);
-      display: block;
-      margin-bottom: 6px;
-      line-height: 1;
-    }
-    .metric .label { color: var(--pine-soft); font-size: 0.88rem; }
+    .panel p { margin: 0; color: var(--pine-soft); }
 
-    .type-panel {
+    .type-panel, .steady-panel, .breathe-panel {
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: 20px;
@@ -340,7 +309,7 @@
     }
     .type-display {
       font-family: var(--mono);
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-size: clamp(1.05rem, 2.1vw, 1.35rem);
       line-height: 1.9;
       letter-spacing: 0.01em;
       cursor: text;
@@ -367,9 +336,7 @@
       height: 1em;
       vertical-align: text-bottom;
     }
-    @keyframes caretBlink {
-      50% { opacity: 0; }
-    }
+    @keyframes caretBlink { 50% { opacity: 0; } }
     .type-input-hidden {
       position: absolute;
       opacity: 0;
@@ -389,25 +356,15 @@
       min-height: 1.6em;
     }
 
-    .steady-panel {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 36px;
-      max-width: 720px;
-    }
     .steady-sentence {
       font-family: var(--display);
-      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
       line-height: 1.5;
       color: var(--pine);
       min-height: 3.2em;
       margin: 0 0 26px;
     }
-    .steady-sentence .filled {
-      color: var(--mint);
-      font-style: italic;
-    }
+    .steady-sentence .filled { color: var(--mint); font-style: italic; }
     .steady-sentence .blank {
       display: inline-block;
       border-bottom: 2px solid var(--line);
@@ -416,16 +373,11 @@
     .steady-prompt {
       font-family: var(--mono);
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--pine-soft);
       margin: 0 0 14px;
     }
-    .steady-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .steady-options { display: flex; flex-wrap: wrap; gap: 10px; }
     .chip {
       font-family: var(--body);
       font-weight: 600;
@@ -440,12 +392,6 @@
     }
     .chip:hover { border-color: var(--mint); background: var(--mint-soft); }
     .chip:active { transform: scale(0.94); }
-    .steady-done {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
     .steady-count {
       font-family: var(--mono);
       font-size: 0.8rem;
@@ -453,78 +399,110 @@
       margin-top: 18px;
     }
 
-    .article-grid {
+    /* ---- BREATHE ---- */
+    .breathe-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .breathe-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      margin: 8px 0 28px;
+    }
+    .breathe-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+    }
+    .breathe-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint);
+      transition: transform 4s ease-in-out;
+      transform: scale(1);
+    }
+    .breathe-circle.grow { transform: scale(2.05); }
+    .breathe-circle.hold { transform: scale(2.05); }
+    .breathe-word {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--pine);
+    }
+    .breathe-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .breathe-count {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--pine-soft);
+    }
+
+    .resource-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
-    .article-card {
+    .resource-card {
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
-      text-decoration: none;
-      color: var(--pine);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
-    }
-    .article-card:hover {
-      border-color: var(--mint);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(22,48,43,0.09);
-    }
-    .article-thumb {
-      aspect-ratio: 16 / 10;
-      width: 100%;
-      background: var(--mist-dim);
-      overflow: hidden;
-    }
-    .article-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .article-body {
-      padding: 20px 20px 22px;
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex: 1;
     }
-    .article-tag {
+    .resource-tag {
       font-family: var(--mono);
       font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
       color: var(--mint);
     }
-    .article-card h3 {
+    .resource-card h3 {
       font-family: var(--display);
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 600;
       margin: 0;
       line-height: 1.3;
     }
-    .article-card p {
-      font-size: 0.88rem;
+    .resource-card p {
+      font-size: 0.9rem;
       color: var(--pine-soft);
       margin: 0;
       flex: 1;
     }
-    .article-source {
-      font-size: 0.8rem;
-      font-weight: 600;
+    .resource-contact {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--pine);
+      margin-top: 2px;
+    }
+    .resource-source {
+      font-size: 0.82rem;
       color: var(--pine-soft);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .resource-note {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--pine-soft);
     }
 
     footer {
-      padding: 48px 0 60px;
+      padding: 40px 0 calc(48px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--line);
     }
     .footer-grid {
@@ -555,41 +533,44 @@
     }
     .footer-links a:hover { color: var(--pine); }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .breathe-circle { transition-duration: 0.2s; }
+      .breathe-word { transition: none; }
+    }
+
     @media (max-width: 860px) {
-      .split,
-      .card-grid,
-      .article-grid {
-        grid-template-columns: 1fr;
-      }
+      .split, .card-grid, .resource-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
     @media (max-width: 560px) {
-      body {
-        min-height: 100vh;
-        margin: 0;
-        border: 0;
-        border-radius: 0;
-      }
-      .hero {
-        min-height: 70vh;
-        padding-top: 90px;
-        border-radius: 0;
-      }
+      .hero { min-height: 70vh; padding-top: 90px; }
       .hero-meta { gap: 20px; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --mist: #12211D;
+        --mist-dim: #1B2E28;
+        --pine: #EAF1EE;
+        --pine-soft: #A9BEB6;
+        --white: #17281F 0; /* unused fallback */
+      }
     }
   </style>
 </head>
 <body>
   <header class="site">
     <div class="wrap nav">
-      <a href="#top" class="wordmark"><span class="dot"></span>Clearing</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
       <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#insights">Insights</a></li>
         <li><a href="#steady">Steady</a></li>
+        <li><a href="#breathe">Breathe</a></li>
         <li><a href="#typewrite">Type</a></li>
-        <li><a href="#resources">Resources</a></li>
+        <li><a href="#why">Why it helps</a></li>
+        <li><a href="#resources">Talk to someone</a></li>
       </ul>
+      <a href="#steady" class="nav-cta">Start here</a>
     </div>
   </header>
 
@@ -597,25 +578,23 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <p class="eyebrow">A quieter place to land</p>
-        <h1>Are you, <em>craving now</em>, power through it.</h1>
-        <p class="lede">One small step at a time. No pressure, no countdown &mdash; just a calm space to slow down when the moment feels loud.</p>
+        <h1>The urge is loud right now. This page can be quiet with you.</h1>
+        <p class="lede">Cravings peak, then they pass — usually within about twenty minutes, whether or not you act on them. These are three small, steady things to do while you wait it out.</p>
 
         <div class="hero-actions">
           <a href="#steady" class="btn btn-primary">Start here</a>
-          <a href="#insights" class="btn btn-ghost">Learn more</a>
+          <a href="#why" class="btn btn-ghost">Why this helps</a>
         </div>
 
         <div class="hero-meta">
           <div class="stat">
-            <span class="num">2 min</span>
+            <span class="num">Just two minutes</span>
             <span class="label">to feel steadier</span>
           </div>
           <div class="stat">
-            <span class="num">No signup</span>
-            <span class="label">just show up</span>
           </div>
           <div class="stat">
-            <span class="num">Always here</span>
+            <span class="num">Will always be here</span>
             <span class="label">whenever you need it</span>
           </div>
         </div>
@@ -625,59 +604,37 @@
     <section id="features">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Features</p>
-          <h2>Simple, thoughtful building blocks</h2>
-          <p>Every section uses the same visual language so the page feels consistent, dependable, and easy to build from.</p>
+          <p class="eyebrow">What's here</p>
+          <h2>Three ways to ride it out</h2>
+          <p>Different moments call for different tools. Use whichever fits how you're feeling right now — or work through all three.</p>
         </div>
 
         <div class="card-grid">
           <div class="info-card">
             <div class="icon">✦</div>
-            <h3>Clear hierarchy</h3>
-            <p>Readable headlines, restrained spacing, and a strong content rhythm make the page feel thoughtful from the first glance.</p>
+            <h3>Something to say</h3>
+            <p>The sentence builder below walks you through naming how you feel and choosing one next step, one word at a time.</p>
           </div>
           <div class="info-card">
-            <div class="icon">▣</div>
-            <h3>Calm structure</h3>
-            <p>Cards, sections, and lists create a clear path without chasing attention with noise or clutter.</p>
+            <div class="icon">◯</div>
+            <h3>Something to follow</h3>
+            <p>A slow, paced breathing circle gives your body a rhythm to follow when your mind is moving too fast.</p>
           </div>
           <div class="info-card">
-            <div class="icon">✓</div>
-            <h3>Actionable flow</h3>
-            <p>Buttons and callouts guide people toward the next move while still preserving a lower-pressure tone.</p>
+            <div class="icon">⌨</div>
+            <h3>Something to focus on</h3>
+            <p>The typing exercise gives your hands one small, repeatable task to hold onto until the moment eases.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="insights" class="alt">
+    <section id="steady" class="alt">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Insights</p>
-          <h2>Why this design works</h2>
-          <p>It balances clarity with warmth, which is ideal for support-focused content and personal or mission-driven brands.</p>
-        </div>
-
-        <div class="split">
-          <div class="panel">
-            <h3 style="font-family: var(--display); font-size: 1.5rem; margin-top: 0; margin-bottom: 14px;">A better reading experience</h3>
-            <p style="margin:0; color: var(--pine-soft);">The page uses ample white space, a limited palette, and consistent card layout to reduce friction. People can scan quickly, and still stay oriented.</p>
-          </div>
-
-          <div class="panel">
-            <h3 style="font-family: var(--display); font-size: 1.5rem; margin-top: 0; margin-bottom: 14px;">More than decoration</h3>
-            <p style="margin:0; color: var(--pine-soft);">This visual system supports trust and calm. It helps content feel steady, confident, and easier to return to over time.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="steady">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Tactile</p>
-          <h2>Something for your hands</h2>
-          <p>No typing here — just tap through the choices to build the sentence. A small, repeatable motion for moments when your hands want something to do.</p>
+          <p class="eyebrow">Something to say</p>
+          <h2>Build the sentence, one tap at a time</h2>
+          <p>No typing here — just tap through the choices. A small, repeatable motion for a moment when your hands want something to do.</p>
         </div>
 
         <div class="steady-panel">
@@ -689,12 +646,34 @@
       </div>
     </section>
 
+    <section id="breathe">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Something to follow</p>
+          <h2>Follow a slower rhythm</h2>
+          <p>Breathe in as the circle grows, hold while it stays, breathe out as it settles back down.</p>
+        </div>
+
+        <div class="breathe-panel">
+          <div class="breathe-stage">
+            <div class="breathe-ring"></div>
+            <div class="breathe-circle" id="breatheCircle"></div>
+            <span class="breathe-word" id="breatheWord">Ready</span>
+          </div>
+          <div class="breathe-controls">
+            <button type="button" class="btn btn-primary" id="breatheToggle">Begin</button>
+            <span class="breathe-count" id="breatheCount">0 rounds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="typewrite" class="alt">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Focus type</p>
+          <p class="eyebrow">Something to focus on</p>
           <h2>Type it out, keep your hands busy</h2>
-          <p>The sentence starts greyed out. Type it exactly as shown and each letter turns solid as you land it — a quieter version of a typing test.</p>
+          <p>The sentence starts greyed out. Type it exactly as shown and each letter turns solid as you land it. Press Enter anytime for a new one. Click the text to start typing.</p>
         </div>
 
         <div class="type-panel">
@@ -705,51 +684,60 @@
       </div>
     </section>
 
-    <section id="resources">
+    <section id="why">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Resources</p>
-          <h2>Ideas you can use next</h2>
-          <p>Turn this in to a landing page, a story section, a support resource, or a spark for an entirely different concept.</p>
+          <p class="eyebrow">Why it helps</p>
+          <h2>Urges are temporary, even when they don't feel that way</h2>
+          <p>A craving behaves like a wave: it builds, peaks, and falls, often within twenty or so minutes, whether or not you act on it. These tools are built around riding that wave instead of fighting it head-on.</p>
         </div>
 
-        <div class="article-grid">
-          <a class="article-card" href="#top">
-            <div class="article-thumb">
-              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80" alt="Person smiling outdoors">
-            </div>
-            <div class="article-body">
-              <span class="article-tag">Audience</span>
-              <h3>Start with a human story</h3>
-              <p>Share a real experience, a personal motivation, or the moment a decision changed things.</p>
-              <span class="article-source">Story angle <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-          <a class="article-card" href="#top">
-            <div class="article-thumb">
-              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="People collaborating around a table">
-            </div>
-            <div class="article-body">
-              <span class="article-tag">Product</span>
-              <h3>Turn it into a feature page</h3>
-              <p>Use cards to spotlight benefits, workflows, and support moments that make the experience feel simple.</p>
-              <span class="article-source">Feature use <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-          <a class="article-card" href="#top">
-            <div class="article-thumb">
-              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Open notebook and cup of coffee">
-            </div>
-            <div class="article-body">
-              <span class="article-tag">Planning</span>
-              <h3>Build a calmer next step</h3>
-              <p>Use this structure to focus attention on exactly what someone should do next — not everything they could do.</p>
-              <span class="article-source">Next step <span class="arrow">→</span></span>
-            </div>
-          </a>
+        <div class="split">
+          <div class="panel">
+            <h3>You don't have to decide anything right now</h3>
+            <p>The only job in this moment is to get through the next few minutes. Whatever choice feels urgent can still be made later, once the wave has passed and your head is clearer.</p>
+          </div>
+          <div class="panel">
+            <h3>Small, physical actions help</h3>
+            <p>Naming a feeling, following a breath, or typing a sentence gives your attention somewhere steady to land, instead of looping on the urge itself.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="resources" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">If you want more support</p>
+          <h2>You don't have to do this alone</h2>
+          <p>These lines are staffed around the clock by trained people, and they're free and confidential.</p>
+        </div>
+
+        <div class="resource-grid">
+          <div class="resource-card">
+            <span class="resource-tag">Call or text · 24/7</span>
+            <h3>988 Suicide &amp; Crisis Lifeline</h3>
+            <p>For any kind of crisis, including urges to use, self-harm, or just needing to talk to someone right now.</p>
+            <span class="resource-contact">Call or text 988</span>
+            <a class="resource-source" href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>
+          </div>
+          <div class="resource-card">
+            <span class="resource-tag">Substance use · 24/7</span>
+            <h3>SAMHSA National Helpline</h3>
+            <p>Free, confidential treatment referral and information for substance use and mental health, in English and Spanish.</p>
+            <span class="resource-contact">1-800-662-4357</span>
+            <a class="resource-source" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">samhsa.gov/find-help</a>
+          </div>
+          <div class="resource-card">
+            <span class="resource-tag">Text-based · 24/7</span>
+            <h3>Crisis Text Line</h3>
+            <p>Prefer texting to talking? A trained crisis counselor will respond, any time of day or night.</p>
+            <span class="resource-contact">Text HOME to 741741</span>
+            <a class="resource-source" href="https://www.crisistextline.org" target="_blank" rel="noopener">crisistextline.org</a>
+          </div>
+        </div>
+
+        <p class="resource-note">If you or someone else is in immediate danger, call 911 (US) or your local emergency number.</p>
       </div>
     </section>
   </main>
@@ -757,19 +745,21 @@
   <footer>
     <div class="wrap footer-grid">
       <div>
-        <a href="#top" class="wordmark"><span class="dot"></span>Clearing</a>
-        <p class="small">A calm, flexible template for a future page — ready to be renamed, repurposed, and rebuilt around your own content.</p>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
+        <p class="small" style="margin-top: 10px;">A quiet place to wait out a hard moment. Not a replacement for treatment or professional care.</p>
       </div>
       <ul class="footer-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#insights">Insights</a></li>
-        <li><a href="#resources">Resources</a></li>
+        <li><a href="#steady">Steady</a></li>
+        <li><a href="#breathe">Breathe</a></li>
+        <li><a href="#typewrite">Type</a></li>
+        <li><a href="#resources">Talk to someone</a></li>
       </ul>
     </div>
   </footer>
 
   <script>
     (function () {
+      /* ---------- Steady: sentence builder ---------- */
       var steps = [
         {
           prompt: "Right now, things feel...",
@@ -813,8 +803,6 @@
           if (i < 3) {
             if (chosen[i] !== undefined) {
               html += '<span class="filled">' + chosen[i] + "</span>";
-            } else if (i === stepIndex) {
-              html += '<span class="blank"></span>';
             } else {
               html += '<span class="blank"></span>';
             }
@@ -867,11 +855,70 @@
       renderSentence();
       renderOptions();
 
+      /* ---------- Breathe: paced breathing circle ---------- */
+      var breatheCircle = document.getElementById("breatheCircle");
+      var breatheWord = document.getElementById("breatheWord");
+      var breatheToggle = document.getElementById("breatheToggle");
+      var breatheCount = document.getElementById("breatheCount");
+
+      var running = false;
+      var timerId = null;
+      var rounds = 0;
+      var phases = [
+        { label: "Breathe in", ms: 4000, cls: "grow" },
+        { label: "Hold", ms: 3000, cls: "hold" },
+        { label: "Breathe out", ms: 5000, cls: "" },
+        { label: "Hold", ms: 2000, cls: "" }
+      ];
+      var phaseIndex = 0;
+
+      function runPhase() {
+        if (!running) return;
+        var phase = phases[phaseIndex];
+        breatheWord.textContent = phase.label;
+        breatheCircle.className = "breathe-circle" + (phase.cls ? " " + phase.cls : "");
+
+        timerId = setTimeout(function () {
+          phaseIndex++;
+          if (phaseIndex >= phases.length) {
+            phaseIndex = 0;
+            rounds++;
+            breatheCount.textContent = rounds + (rounds === 1 ? " round" : " rounds");
+          }
+          runPhase();
+        }, phase.ms);
+      }
+
+      function startBreathing() {
+        running = true;
+        phaseIndex = 0;
+        breatheToggle.textContent = "Pause";
+        runPhase();
+      }
+
+      function stopBreathing() {
+        running = false;
+        clearTimeout(timerId);
+        breatheToggle.textContent = "Begin";
+        breatheWord.textContent = "Paused";
+        breatheCircle.className = "breathe-circle";
+      }
+
+      breatheToggle.addEventListener("click", function () {
+        if (running) {
+          stopBreathing();
+        } else {
+          startBreathing();
+        }
+      });
+
+      /* ---------- Type: focus typing exercise ---------- */
       var typeSentences = [
         "Slow down. You are allowed to take this one step at a time.",
         "The next right thing is usually smaller than it feels.",
         "Progress counts even when it moves quietly.",
-        "You do not have to finish today, only begin."
+        "You do not have to finish today, only begin.",
+        "This feeling has an edge to it. Edges end."
       ];
       var typeIndex = Math.floor(Math.random() * typeSentences.length);
 
@@ -888,21 +935,20 @@
         var value = typeInput.value;
         var html = "";
         for (var i = 0; i < target.length; i++) {
-          if (i === value.length && !typeInput.disabled) {
+          if (i === value.length) {
             html += '<span class="caret"></span>';
           }
           var cls = i < value.length ? (value[i] === target[i] ? "correct" : "incorrect") : "pending";
           var ch = target[i] === " " ? " " : target[i];
           html += '<span class="' + cls + '">' + ch + "</span>";
         }
-        if (value.length >= target.length && !typeInput.disabled) {
+        if (value.length >= target.length) {
           html += '<span class="caret"></span>';
         }
         typeDisplay.innerHTML = html;
 
         if (value.length >= target.length) {
-          typeStatus.textContent = "Nice. Tap the sentence for another.";
-          typeInput.disabled = true;
+          typeStatus.textContent = "Nice. Press Enter for another.";
         } else {
           typeStatus.textContent = value.length + " of " + target.length + " characters";
         }
@@ -912,22 +958,21 @@
         if (advance) {
           typeIndex = (typeIndex + 1) % typeSentences.length;
         }
-        typeInput.disabled = false;
         typeInput.value = "";
         typeInput.maxLength = currentTarget().length;
         renderType();
       }
 
       typeDisplay.addEventListener("click", function () {
-        if (typeInput.disabled) {
-          loadTypeSentence(true);
-        }
         typeInput.focus();
       });
+
       typeInput.addEventListener("input", renderType);
-      typeInput.addEventListener("blur", function () {
-        if (!typeInput.disabled) {
-          // keep caret ready for a click back in
+
+      typeInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          loadTypeSentence(true);
         }
       });
 

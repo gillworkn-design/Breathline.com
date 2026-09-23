@@ -737,13 +737,42 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   }
   .modal-close:hover{ background: var(--mint-soft); }
+
+  /* ---------- Slip acknowledgement popup ---------- */
+  .slip-panel{
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 32px 32px;
+    text-align: center;
+    box-shadow: 0 28px 90px rgba(0,0,0,0.4);
+  }
+  .slip-icon{
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+  }
+  .slip-panel h3{
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 12px;
+    color: var(--pine);
+  }
+  .slip-panel p{
+    font-size: 0.95rem;
+    color: var(--pine-soft);
+    margin: 0 0 26px;
+  }
+  .slip-panel .btn{ width: 100%; justify-content: center; }
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap nav">
-    <a href="#top" class="wordmark"><span class="dot"></span>Breathline</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
     <ul class="nav-links">
       <li><a href="#guide">What to expect</a></li>
       <li><a href="#checkin">Check in</a></li>
@@ -866,7 +895,7 @@
           <div class="guide-body">
             <h3>Nicotine replacement and medications</h3>
             <p>Some people benefit from nicotine replacement therapy or prescription medications as part of quitting. This is health information, not a recommendation — talk with a healthcare professional about what's appropriate for you.</p>
-            <div class="guide-note">See a reputable source like <a href="https://www.smokefree.gov" target="_blank" rel="noopener">smokefree.gov</a> or your doctor before starting anything.</div>
+            <div class="guide-note">See a reputable source like <a href="https://www.smokefree.gov" target="_blank" rel="noopener">smokefree.gov</a> or your doctor before starting ANYTHING.</div>
           </div>
         </div>
 
@@ -1190,8 +1219,7 @@
 <footer>
   <div class="wrap footer-grid">
     <div>
-      <a href="#top" class="wordmark"><span class="dot"></span>Breathline</a>
-      <p class="small">A template for a quit-vaping support site. Replace this copy, wire the tracker to real storage, and make it yours.</p>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
     </div>
     <ul class="footer-links">
       <li><a href="#guide">What to expect</a></li>
@@ -1209,6 +1237,17 @@
   <div class="modal-panel">
     <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
     <iframe id="cravingFrame" src="" title="Craving support"></iframe>
+  </div>
+</div>
+
+<!-- ============ SLIP ACKNOWLEDGEMENT MODAL ============ -->
+<div id="slipModal" class="modal-overlay" aria-hidden="true">
+  <div class="slip-panel">
+    <button class="modal-close" id="slipModalClose" aria-label="Close">&times;</button>
+    <div class="slip-icon">😮</div>
+    <h3>Uh oh.</h3>
+    <p>One slip doesn't erase your progress. Your streak just reset, and your "time since last vape" is counting from right now — you can pick back up immediately.</p>
+    <button class="btn btn-primary" id="slipModalOk" type="button">Start again</button>
   </div>
 </div>
 
@@ -1239,8 +1278,34 @@
   cravingModal.addEventListener('click', (e) => {
     if(e.target === cravingModal) closeModal();
   });
+
+  // ---------- Slip acknowledgement overlay ----------
+  const slipModal = document.getElementById('slipModal');
+  const slipModalClose = document.getElementById('slipModalClose');
+  const slipModalOk = document.getElementById('slipModalOk');
+
+  function openSlipModal(){
+    slipModal.classList.add('open');
+    slipModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSlipModal(){
+    slipModal.classList.remove('open');
+    slipModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  slipModalClose.addEventListener('click', closeSlipModal);
+  slipModalOk.addEventListener('click', closeSlipModal);
+  slipModal.addEventListener('click', (e) => {
+    if(e.target === slipModal) closeSlipModal();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if(e.key === 'Escape' && cravingModal.classList.contains('open')) closeModal();
+    if(e.key !== 'Escape') return;
+    if(cravingModal.classList.contains('open')) closeModal();
+    if(slipModal.classList.contains('open')) closeSlipModal();
   });
 
   // ---------- Check-in widget (persisted with localStorage) ----------
@@ -1375,7 +1440,7 @@
       entries = [];
     }
 
-    trackerHint.textContent = 'Your quit date and check-ins are saved automatically in this browser, and will still be here after you refresh.';
+    trackerHint.textContent = 'Your quit date and check-ins are saved automatically in this browser.';
     updateStats();
     if(tickId) clearInterval(tickId);
     tickId = setInterval(updateTime, 1000 * 30);
@@ -1437,6 +1502,14 @@
     entries.unshift({ good: false, at: new Date().toISOString() });
     renderCheckins();
     saveEntries();
+
+    // A slip resets the "time since your last vape" counter to right now.
+    quitDate = new Date();
+    quitDateInput.value = toLocalInputValue(quitDate);
+    saveQuitDate();
+    updateTime();
+
+    openSlipModal();
   });
 
   loadSavedState();
