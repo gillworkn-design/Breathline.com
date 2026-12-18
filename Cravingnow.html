@@ -548,41 +548,67 @@
       .hero-meta { gap: 20px; }
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --mist: #12211D;
-        --mist-dim: #1B2E28;
-        --pine: #EAF1EE;
-        --pine-soft: #A9BEB6;
-        --white: #17281F 0; /* unused fallback */
-      }
+  
+    /* ---- NEW: wave, grounding, challenge ---- */
+    .wave-panel { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 36px; max-width: 720px; }
+    .wave-time { font-family: var(--mono); font-size: clamp(2.4rem, 7vw, 3.4rem); color: var(--mint); line-height: 1; margin: 6px 0 4px; }
+    .wave-msg { font-family: var(--display); font-size: 1.15rem; min-height: 3em; margin: 8px 0 12px; }
+    .wave-svg { width: 100%; height: auto; display: block; margin: 6px 0 18px; }
+    .dur-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
+    .dur-row .steady-prompt { margin: 0 6px 0 0; }
+    .chip.active { background: var(--mint-soft); border-color: var(--mint); }
+    .wave-stats { margin-top: 20px; font-family: var(--mono); font-size: .82rem; color: var(--pine-soft); }
+    .wave-stats b { color: var(--mint); font-weight: 500; }
+    .ground-step { font-family: var(--display); font-size: 1.25rem; min-height: 2.6em; margin: 0 0 12px; color: var(--pine); }
+    .ground-dots { display: flex; gap: 8px; margin: 0 0 16px; min-height: 14px; }
+    .ground-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--mint); }
+    .ground-dots i.on { background: var(--mint); }
+    .challenge-text { font-family: var(--display); font-size: 1.25rem; min-height: 3.2em; margin: 0 0 16px; color: var(--pine); }
+    .panel .btn { margin-top: 4px; }
+    .g-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140px); background: var(--pine); color: var(--mist); padding: 14px 22px; border-radius: 100px; font-size: .92rem; box-shadow: 0 12px 30px rgba(0,0,0,.3); transition: transform .4s ease; z-index: 150; max-width: 90vw; text-align: center; }
+    .g-toast.show { transform: translate(-50%, 0); }
+    .theme-toggle { background: none; border: 1px solid var(--line); color: var(--pine); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem; margin-left: 10px; }
+
+    /* ---- Dark mode ---- */
+    html[data-theme="dark"] {
+      --mist: #0F1B18; --mist-dim: #16272A; --pine: #E8EFEB; --pine-soft: #A9BDB6;
+      --white: #16282A; --line: #2B3F3A; --ember-soft: #3A2420; --mint-soft: #1F3B34;
+      color-scheme: dark;
     }
+    html[data-theme="dark"] header.site { background: rgba(15,27,24,.9); }
+    html[data-theme="dark"] .btn-primary { color: #0E2620; }
+    html[data-theme="dark"] .g-toast { background: #E8EFEB; color: #0F1B18; }
   </style>
+<script>try{var t=localStorage.getItem("breathline:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
   <header class="site">
     <div class="wrap nav">
-    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50" alt="Breathline logo">Breathline</a>
       <ul class="nav-links">
+        <li><a href="#wave">Wave</a></li>
         <li><a href="#steady">Steady</a></li>
         <li><a href="#breathe">Breathe</a></li>
         <li><a href="#typewrite">Type</a></li>
+        <li><a href="#ground">Ground</a></li>
         <li><a href="#why">Why it helps</a></li>
         <li><a href="#resources">Talk to someone</a></li>
       </ul>
-      <a href="#steady" class="nav-cta">Start here</a>
+      <a href="#wave" class="nav-cta">Start here</a>
     </div>
   </header>
+
+  <div class="g-toast" id="gToast" role="status" aria-live="polite"></div>
 
   <main id="top">
     <section class="hero">
       <div class="wrap hero-grid">
         <p class="eyebrow">A quieter place to land</p>
         <h1>The urge is loud right now. This page can be quiet with you.</h1>
-        <p class="lede">Cravings peak, then they pass — usually within about twenty minutes, whether or not you act on them. These are three small, steady things to do while you wait it out.</p>
+        <p class="lede">Cravings peak, then they pass — usually within about twenty minutes, whether or not you act on them. These are a few small, steady things to do while you wait it out.</p>
 
         <div class="hero-actions">
-          <a href="#steady" class="btn btn-primary">Start here</a>
+          <a href="#wave" class="btn btn-primary">Start here</a>
           <a href="#why" class="btn btn-ghost">Why this helps</a>
         </div>
 
@@ -605,11 +631,26 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">What's here</p>
-          <h2>Three ways to ride it out</h2>
-          <p>Different moments call for different tools. Use whichever fits how you're feeling right now — or work through all three.</p>
+          <h2>Six ways to ride it out</h2>
+          <p>Different moments call for different tools. Use whichever fits how you're feeling right now — or work through as many as you like.</p>
         </div>
 
         <div class="card-grid">
+          <div class="info-card">
+            <div class="icon">〰</div>
+            <h3>Something to watch</h3>
+            <p>A live craving wave and timer show you the urge rising, peaking, and falling, and count every one you ride out.</p>
+          </div>
+          <div class="info-card">
+            <div class="icon">✋</div>
+            <h3>Something to notice</h3>
+            <p>A 5-4-3-2-1 grounding exercise brings your attention back to the room through your senses.</p>
+          </div>
+          <div class="info-card">
+            <div class="icon">★</div>
+            <h3>Something to try</h3>
+            <p>A random two-minute challenge gives you one concrete, doable thing to switch to.</p>
+          </div>
           <div class="info-card">
             <div class="icon">✦</div>
             <h3>Something to say</h3>
@@ -629,7 +670,37 @@
       </div>
     </section>
 
-    <section id="steady" class="alt">
+    <section id="wave" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Something to watch</p>
+          <h2>Ride the wave</h2>
+          <p>Pick a length, press start, and watch the craving rise, peak, and fall. You only have to stay with it until the dot reaches the end.</p>
+        </div>
+        <div class="wave-panel">
+          <div class="dur-row" id="durRow">
+            <span class="steady-prompt">Length</span>
+            <button type="button" class="chip" data-min="5">5 min</button>
+            <button type="button" class="chip active" data-min="10">10 min</button>
+            <button type="button" class="chip" data-min="20">20 min</button>
+          </div>
+          <div class="wave-time" id="waveTime" aria-live="off">10:00</div>
+          <svg class="wave-svg" id="waveSvg" viewBox="0 0 300 100" role="img" aria-label="A craving wave that rises, peaks, then falls">
+            <path id="waveArea" fill="rgba(78,156,134,.18)" stroke="none"></path>
+            <path id="waveLine" fill="none" stroke="#4E9C86" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle id="waveDot" r="6" fill="#C1503C" stroke="#fff" stroke-width="2"></circle>
+          </svg>
+          <p class="wave-msg" id="waveMsg" aria-live="polite">Ready when you are. Nothing to decide yet.</p>
+          <div class="breathe-controls">
+            <button type="button" class="btn btn-primary" id="waveStart">Start</button>
+            <button type="button" class="btn btn-ghost" id="waveStop" style="color:var(--pine);border-color:var(--line)">Reset</button>
+          </div>
+          <p class="wave-stats">Cravings ridden out: <b id="surv">0</b> <span id="survBadge"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="steady">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Something to say</p>
@@ -646,7 +717,7 @@
       </div>
     </section>
 
-    <section id="breathe">
+    <section id="breathe" class="alt">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Something to follow</p>
@@ -668,7 +739,7 @@
       </div>
     </section>
 
-    <section id="typewrite" class="alt">
+    <section id="typewrite">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Something to focus on</p>
@@ -680,6 +751,30 @@
           <div class="type-display" id="typeDisplay" tabindex="0"></div>
           <input id="typeInput" class="type-input-hidden" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence shown above">
           <div class="type-status" id="typeStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ground" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Something to notice</p>
+          <h2>Ground yourself, then pick a tiny task</h2>
+          <p>Use your senses to come back to the room, then let a small challenge take the next two minutes.</p>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>5-4-3-2-1 grounding</h3>
+            <p class="ground-step" id="groundStep" aria-live="polite"></p>
+            <div class="ground-dots" id="groundDots"></div>
+            <button type="button" class="btn btn-primary" id="groundTap">I found one</button>
+            <button type="button" class="btn btn-ghost" id="groundReset" style="color:var(--pine);border-color:var(--line)">Restart</button>
+          </div>
+          <div class="panel">
+            <h3>Two-minute challenge</h3>
+            <p class="challenge-text" id="challengeText">Tap the button for one small thing to do right now.</p>
+            <button type="button" class="btn btn-primary" id="challengeBtn">Give me one</button>
+          </div>
         </div>
       </div>
     </section>
@@ -745,7 +840,7 @@
   <footer>
     <div class="wrap footer-grid">
       <div>
-    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50" alt="Breathline logo">Breathline</a>
         <p class="small" style="margin-top: 10px;">A quiet place to wait out a hard moment. Not a replacement for treatment or professional care.</p>
       </div>
       <ul class="footer-links">
@@ -979,5 +1074,104 @@
       loadTypeSentence(false);
     })();
   </script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lsGet = function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  var lsSet = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+
+  /* ---- Dark mode toggle ---- */
+  var root = document.documentElement, tbtn = document.createElement('button');
+  tbtn.type = 'button'; tbtn.className = 'theme-toggle';
+  function paint() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    tbtn.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+    tbtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  tbtn.onclick = function () {
+    var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', n); lsSet('breathline:theme', n); paint();
+  };
+  var nav = document.querySelector('.nav'); nav.appendChild(tbtn); paint();
+
+  var toastT;
+  function toast(t) { var el = $('gToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 3400); }
+
+  /* ---- Ride the wave ---- */
+  var W = 300, H = 100;
+  function g(x) { return Math.exp(-Math.pow(x - 0.3, 2) / (2 * 0.16 * 0.16)); }
+  function yAt(x) { return 92 - 80 * g(x); }
+  var pts = [], i;
+  for (i = 0; i <= 60; i++) pts.push((i / 60 * W).toFixed(1) + ',' + yAt(i / 60).toFixed(1));
+  $('waveLine').setAttribute('d', 'M' + pts.join(' L'));
+  $('waveArea').setAttribute('d', 'M0,100 L' + pts.join(' L') + ' L300,100 Z');
+  function dot(f) { $('waveDot').setAttribute('cx', (f * W).toFixed(1)); $('waveDot').setAttribute('cy', yAt(f).toFixed(1)); }
+  function fmt(ms) { var s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  var mins = 10, endT = 0, dur = 0, wt = null, surv = parseInt(lsGet('breathline:survived', '0'), 10) || 0;
+  var BADGES = [[1, 'First wave'], [5, 'Wave Rider'], [10, 'Steady Tide'], [25, 'Ocean Calm']];
+  function showSurv() {
+    $('surv').textContent = surv;
+    var earned = BADGES.filter(function (b) { return surv >= b[0]; });
+    $('survBadge').textContent = earned.length ? '\u00B7 ' + earned[earned.length - 1][1] : '';
+  }
+  function idle() { clearInterval(wt); wt = null; $('waveTime').textContent = fmt(mins * 60000); dot(0); $('waveStart').textContent = 'Start'; $('waveMsg').textContent = 'Ready when you are. Nothing to decide yet.'; }
+  function msgFor(f) {
+    return f < 0.2 ? 'It\u2019s building. Breathe slowly. You don\u2019t have to do anything about it.'
+      : f < 0.45 ? 'Near the peak. This is the hardest part, and it doesn\u2019t last.'
+      : f < 0.75 ? 'It\u2019s already falling. Keep going.'
+      : 'Almost through. The wave is nearly gone.';
+  }
+  function tick() {
+    var left = Math.max(0, endT - Date.now()), f = 1 - left / dur;
+    $('waveTime').textContent = fmt(left); dot(f); $('waveMsg').textContent = msgFor(f);
+    if (left <= 0) {
+      clearInterval(wt); wt = null; surv++; lsSet('breathline:survived', String(surv)); showSurv();
+      $('waveMsg').textContent = 'You rode it out. That craving is over, and you didn\u2019t have to act on it.';
+      $('waveStart').textContent = 'Go again';
+      var b = BADGES.filter(function (x) { return x[0] === surv; })[0];
+      toast(b ? 'New badge: ' + b[1] : 'Craving ridden out: ' + surv + ' total');
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#durRow .chip'), function (c) {
+    c.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('#durRow .chip'), function (x) { x.classList.remove('active'); });
+      c.classList.add('active'); mins = parseInt(c.getAttribute('data-min'), 10); idle();
+    };
+  });
+  $('waveStart').onclick = function () {
+    clearInterval(wt); dur = mins * 60000; endT = Date.now() + dur; $('waveStart').textContent = 'Restart'; tick(); wt = setInterval(tick, 250);
+  };
+  $('waveStop').onclick = idle;
+  showSurv(); idle();
+
+  /* ---- 5-4-3-2-1 grounding ---- */
+  var GS = [[5, 'things you can see'], [4, 'things you can feel or touch'], [3, 'things you can hear'], [2, 'things you can smell'], [1, 'thing you can taste']];
+  var gi = 0, gc = 0;
+  function renderG() {
+    var dots = $('groundDots'); dots.innerHTML = '';
+    if (gi >= GS.length) {
+      $('groundStep').textContent = 'Well done. Feel your feet on the floor and take one slow breath.';
+      $('groundTap').style.display = 'none'; return;
+    }
+    $('groundTap').style.display = '';
+    $('groundStep').textContent = 'Name ' + GS[gi][0] + ' ' + GS[gi][1] + '.';
+    for (var k = 0; k < GS[gi][0]; k++) { var d = document.createElement('i'); if (k < gc) d.className = 'on'; dots.appendChild(d); }
+  }
+  $('groundTap').onclick = function () { gc++; if (gc >= GS[gi][0]) { gi++; gc = 0; } renderG(); };
+  $('groundReset').onclick = function () { gi = 0; gc = 0; renderG(); };
+  renderG();
+
+  /* ---- Two-minute challenge ---- */
+  var CH = ['Drink a full glass of water, slowly.', 'Wash your hands and face with cool water.', 'Do 10 slow squats or wall push-ups.',
+    'Step outside and take five deep breaths of fresh air.', 'Text one person: \u201Cthinking of you.\u201D', 'Brush your teeth. A fresh mouth helps.',
+    'Chew gum or snack on something crunchy.', 'Stretch your neck and shoulders for two minutes.', 'Tidy one small spot: a desk, a bag, a shelf.',
+    'Write down one reason you\u2019re quitting.'];
+  var last = -1;
+  $('challengeBtn').onclick = function () {
+    var n; do { n = Math.floor(Math.random() * CH.length); } while (n === last); last = n;
+    $('challengeText').textContent = CH[n]; $('challengeBtn').textContent = 'Give me another';
+  };
+})();
+</script>
 </body>
 </html>
