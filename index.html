@@ -766,17 +766,65 @@
     margin: 0 0 26px;
   }
   .slip-panel .btn{ width: 100%; justify-content: center; }
+
+  /* ---------- Game ---------- */
+  .game-grid{ display:grid; grid-template-columns:minmax(0,380px) 1fr; gap:32px; align-items:start; }
+  @media (max-width:860px){ .game-grid{ grid-template-columns:1fr; } }
+  .game-card{ background:var(--pine); border-radius:22px; padding:16px; color:var(--mist); max-width:380px; width:100%; margin:0 auto; }
+  .game-hud{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:.82rem; padding:4px 8px 12px; color:rgba(243,246,244,.75); }
+  .game-hud b{ color:var(--mint); font-weight:500; }
+  .game-stage{ position:relative; border-radius:14px; overflow:hidden; }
+  #gameCanvas{ display:block; width:100%; height:auto; touch-action:none; background:#0E211D; cursor:none; }
+  .g-overlay{ position:absolute; inset:0; background:rgba(14,33,29,.88); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; gap:10px; }
+  .g-overlay h3{ font-family:var(--display); font-size:1.5rem; margin:0; }
+  .g-overlay p{ margin:0 0 8px; font-size:.9rem; color:rgba(243,246,244,.75); max-width:28ch; }
+  .g-help{ font-size:.78rem; color:rgba(243,246,244,.5); text-align:center; margin:10px 0 2px; }
+  .ach-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .ach-head h3{ font-family:var(--display); font-size:1.3rem; margin:0; }
+  .ach-head span{ font-family:var(--mono); font-size:.85rem; color:var(--mint); }
+  .ach-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .ach-grid{ grid-template-columns:1fr; } }
+  .ach{ display:flex; gap:12px; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:14px; opacity:.5; filter:grayscale(1); transition:all .3s; }
+  .ach.on{ opacity:1; filter:none; border-color:var(--mint); background:var(--mint-soft); }
+  .ach i{ font-style:normal; font-size:1.6rem; }
+  .ach b{ display:block; font-size:.92rem; }
+  .ach small{ font-size:.8rem; color:var(--pine-soft); }
+  .ach-reset{ margin-top:16px; background:none; border:none; color:var(--pine-soft); text-decoration:underline; cursor:pointer; font-size:.8rem; font-family:var(--body); }
+  .g-toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%,120px); background:var(--pine); color:var(--mist); padding:14px 22px; border-radius:100px; font-size:.92rem; box-shadow:0 12px 30px rgba(0,0,0,.3); transition:transform .4s ease; z-index:150; }
+  .g-toast.show{ transform:translate(-50%,0); }
+
+  /* ---------- Dark mode ---------- */
+  html[data-theme="dark"]{
+    --mist:#0F1B18; --mist-dim:#16272A; --pine:#E8EFEB; --pine-soft:#A9BDB6;
+    --white:#16282A; --line:#2B3F3A; --ember-soft:#3A2420; --mint-soft:#1F3B34;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] header.site{ background:rgba(15,27,24,.9); }
+  html[data-theme="dark"] .crisis{ border-color:#5A3A33; }
+  html[data-theme="dark"] .crisis p{ color:#F2C9BE; }
+  html[data-theme="dark"] .craving-btn,
+  html[data-theme="dark"] .crisis a.btn{ color:#F3F6F4; }
+  html[data-theme="dark"] .tracker-card,
+  html[data-theme="dark"] .game-card,
+  html[data-theme="dark"] .car-stage{ --mist:#F3F6F4; background:#1B3A34; color:#F3F6F4; }
+  html[data-theme="dark"] .g-overlay{ color:#F3F6F4; }
+  html[data-theme="dark"] .g-overlay .btn-primary{ background:var(--mint); color:#0E2620; }
+  html[data-theme="dark"] .tracker-setup button.reset-btn{ color:#F3F6F4; }
+  .theme-toggle{ background:none; border:1px solid var(--line); color:var(--pine); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1rem; }
+  .theme-toggle:hover{ border-color:var(--pine-soft); }
 </style>
+<script>try{var t=localStorage.getItem("breathline:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap nav">
-    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50" alt="Breathline logo">Breathline</a>
     <ul class="nav-links">
       <li><a href="#guide">What to expect</a></li>
       <li><a href="#checkin">Check in</a></li>
       <li><a href="#toolkit">Craving toolkit</a></li>
+      <li><a href="#game">Play</a></li>
       <li><a href="#milestones">Milestones</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#articles">Articles</a></li>
@@ -815,7 +863,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Best Match</p>
-        <h2>What to expect when quiting vaping</h2>
+        <h2>What to expect when quitting vaping</h2>
         <p>A clear guide to what quitting looks like. Learn what to expect, how to handle cravings, and where to find support along the way.</p>
       </div>
 
@@ -992,7 +1040,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">When it hits</p>
-        <h2>Five things to do instead of vaping</h2>
+        <h2>Six things to do instead of vaping</h2>
         <p>If a craving occurs, try doing one of these methods.</p>
       </div>
 
@@ -1030,6 +1078,38 @@
       </div>
     </div>
   </section>
+
+
+  <!-- ============ GAME ============ -->
+  <section id="game">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Distract your brain</p>
+        <h2>Clean Air Catch</h2>
+        <p>Cravings usually fade in a few minutes. Play a round, catch the fresh air, dodge the triggers, and unlock achievements while the urge passes.</p>
+      </div>
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="game-hud"><span>Breaths <b id="gScore">0</b></span><span>Lungs <b id="gLives">❤️❤️❤️</b></span><span>Best <b id="gBest">0</b></span></div>
+          <div class="game-stage">
+            <canvas id="gameCanvas" width="360" height="520" role="img" aria-label="Clean Air Catch game. Move the orb left and right to catch fresh air."></canvas>
+            <div class="g-overlay" id="gOverlay">
+              <h3 id="gTitle">Ready?</h3>
+              <p id="gMsg">Catch 🍃 fresh air. Dodge 💨 triggers. Grab 💧 water for an extra life.</p>
+              <button class="btn btn-primary" id="gStart" type="button">Play</button>
+            </div>
+          </div>
+          <p class="g-help">Move with your mouse, finger, or ← → / A D keys.</p>
+        </div>
+        <div>
+          <div class="ach-head"><h3>Achievements</h3><span id="achCount">0 / 10</span></div>
+          <div class="ach-grid" id="achGrid"></div>
+          <button class="ach-reset" id="gReset" type="button">Reset game progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="g-toast" id="gToast" role="status" aria-live="polite"></div>
 
   <!-- ============ MILESTONES ============ -->
   <section id="milestones" class="alt">
@@ -1141,8 +1221,8 @@
           <div class="article-body">
             <span class="article-tag">Health effects</span>
             <h3>What vaping does to your body</h3>
-            <p>The CDC's plain-language rundown of what's in e-cigarette aerosol and how nicotine affects the body over time.</p>
-            <span class="article-source">cdc.gov <span class="arrow">→</span></span>
+            <p>Smokefree.gov's overview of vaping health risks and how nicotine affects the body.</p>
+            <span class="article-source">smokefree.gov <span class="arrow">→</span></span>
           </div>
         </a>
 
@@ -1165,8 +1245,8 @@
           <div class="article-body">
             <span class="article-tag">Lung health</span>
             <h3>Vaping and your lungs</h3>
-            <p>NIH's overview of how vaping affects lung function, and what tends to improve after your last vape.</p>
-            <span class="article-source">nhlbi.nih.gov <span class="arrow">→</span></span>
+            <p>University of Utah Health on how vaping can affect your lungs, including pneumonia risk.</p>
+            <span class="article-source">healthcare.utah.edu <span class="arrow">→</span></span>
           </div>
         </a>
 
@@ -1177,8 +1257,8 @@
           <div class="article-body">
             <span class="article-tag">For teens &amp; young adults</span>
             <h3>Quitting vaping as a young person</h3>
-            <p>Truth Initiative's This Is Quitting program, built specifically for teens and young adults who vape.</p>
-            <span class="article-source">truthinitiative.org <span class="arrow">→</span></span>
+            <p>Smokefree Teen's tips and tools for teens and young adults who want to quit vaping.</p>
+            <span class="article-source">teen.smokefree.gov <span class="arrow">→</span></span>
           </div>
         </a>
 
@@ -1189,7 +1269,7 @@
           <div class="article-body">
             <span class="article-tag">Staying quit</span>
             <h3>Coping with slip-ups</h3>
-            <p>The American Lung Association on why relapses happen, and how to get back on track without starting over.</p>
+            <p>MedlinePlus tips for quitting and staying quit, including handling setbacks.</p>
             <span class="article-source">medlineplus.gov <span class="arrow">→</span></span>
           </div>
         </a>
@@ -1219,12 +1299,13 @@
 <footer>
   <div class="wrap footer-grid">
     <div>
-    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50"></img>Breathline</a>
+    <a href="#top" class="wordmark"><img src="https://github.com/gillworkn-design/gillworkn-design.github.io/blob/main/Breathlinelogo.png.png?raw=true" height="50" width="50" alt="Breathline logo">Breathline</a>
     </div>
     <ul class="footer-links">
       <li><a href="#guide">What to expect</a></li>
       <li><a href="#checkin">Check in</a></li>
       <li><a href="#toolkit">Craving toolkit</a></li>
+      <li><a href="#game">Play</a></li>
       <li><a href="#milestones">Milestones</a></li>
       <li><a href="#stories">Stories</a></li>
       <li><a href="#articles">Articles</a></li>
@@ -1519,7 +1600,7 @@
     {
       type: 'youtube',
       id: 'KMnHsQFuJ78',
-      title: ' Listen to Parkers and Lottos experience with quiting vaping ',
+      title: ' Listen to Parkers and Lottos experience with quitting vaping ',
       desc: 'Credit-NBC News.'
     },
     {
@@ -1606,5 +1687,154 @@
   renderCarousel();
 </script>
 
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'breathline:game';
+  const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } };
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify({stats, unlocked})); }catch(e){} };
+  const d = load();
+  const stats = Object.assign({best:0, games:0, total:0, dodged:0, water:0}, d.stats);
+  let unlocked = d.unlocked || [];
+
+  // ----- Achievements: s = combined lifetime + current-run numbers -----
+  const ACH = [
+    ['first','🌱','First Breath','Catch your first fresh air', s=>s.score>=1],
+    ['s25','🌤️','Steady Breathing','Score 25 in one round', s=>s.score>=25],
+    ['s50','💪','Lung Power','Score 50 in one round', s=>s.score>=50],
+    ['s100','🏆','Clean Air Champion','Score 100 in one round', s=>s.score>=100],
+    ['combo','🔥','On a Roll','Catch 10 fresh airs in a row', s=>s.streak>=10],
+    ['dodge','🛡️','Trigger Dodger','Dodge 25 triggers (all time)', s=>s.dodged>=25],
+    ['time','⏱️','Staying Power','Survive 60 seconds', s=>s.time>=60],
+    ['reg','🎮','Regular','Play 5 rounds', s=>s.games>=5],
+    ['deep','🌬️','Deep Lungs','Catch 300 breaths (all time)', s=>s.total>=300],
+    ['water','💧','Stay Hydrated','Catch 5 waters (all time)', s=>s.water>=5]
+  ];
+  function renderAch(){
+    const g = $('achGrid'); g.innerHTML = '';
+    ACH.forEach(a => {
+      const on = unlocked.includes(a[0]);
+      const el = document.createElement('div'); el.className = 'ach' + (on?' on':'');
+      const ic = document.createElement('i'); ic.textContent = on ? a[1] : '🔒';
+      const tx = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = a[2];
+      const sm = document.createElement('small'); sm.textContent = a[3];
+      tx.append(b, sm); el.append(ic, tx); g.appendChild(el);
+    });
+    $('achCount').textContent = unlocked.length + ' / ' + ACH.length;
+    $('gBest').textContent = stats.best;
+  }
+  let toastT;
+  function toast(t){ const el=$('gToast'); el.textContent=t; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),3200); }
+  function check(){
+    const s = { score:R.score, streak:R.bestStreak, time:R.time, games:stats.games,
+      total:stats.total+(run?R.score:0), dodged:stats.dodged+R.dodged, water:stats.water+R.water };
+    let any = false;
+    ACH.forEach(a => { if(!unlocked.includes(a[0]) && a[4](s)){ unlocked.push(a[0]); toast('Achievement unlocked: '+a[1]+' '+a[2]); any = true; } });
+    if(any){ save(); renderAch(); }
+  }
+
+  // ----- Game -----
+  const cv = $('gameCanvas'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const PY = H - 56;
+  let run = false, raf = 0, last = 0, px = W/2, flash = 0, items = [], R = {}, spawn = 0;
+  const keys = {};
+  function reset(){ R = {score:0, lives:3, streak:0, bestStreak:0, time:0, dodged:0, water:0}; items = []; spawn = 0; px = W/2; flash = 0; }
+  reset();
+
+  function hud(){ $('gScore').textContent = R.score; $('gLives').textContent = '❤️'.repeat(Math.max(0,R.lives)) || '—'; }
+  function start(){
+    reset(); run = true; hud(); $('gOverlay').style.display = 'none';
+    last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  }
+  function end(){
+    run = false; cancelAnimationFrame(raf);
+    stats.games++; stats.total += R.score; stats.dodged += R.dodged; stats.water += R.water;
+    const nb = R.score > stats.best; if(nb) stats.best = R.score;
+    check(); save(); renderAch();
+    $('gTitle').textContent = nb && R.score>0 ? 'New best: ' + R.score + '!' : 'Round over';
+    $('gMsg').textContent = R.score + ' breaths in ' + Math.round(R.time) + 's. Cravings pass, and you just gave yours a few minutes to do it.';
+    $('gStart').textContent = 'Play again'; $('gOverlay').style.display = 'flex';
+    hud(); draw();
+  }
+  function update(dt){
+    R.time += dt;
+    const speed = Math.min(380, 120 + R.score*2.6);
+    spawn -= dt;
+    if(spawn <= 0){
+      spawn = Math.max(.32, .85 - R.score*.007);
+      const r = Math.random();
+      items.push({ t: r<.62 ? 'air' : r<.94 ? 'trig' : 'water', x: 24 + Math.random()*(W-48), y:-20, v: speed*(.85+Math.random()*.3) });
+    }
+    const dir = (keys.ArrowRight||keys.d||keys.D ? 1 : 0) - (keys.ArrowLeft||keys.a||keys.A ? 1 : 0);
+    px = Math.max(26, Math.min(W-26, px + dir*340*dt));
+    flash = Math.max(0, flash - dt);
+    for(const it of items){
+      it.y += it.v*dt;
+      if(!it.done && Math.hypot(it.x-px, it.y-PY) < 38){
+        it.done = true;
+        if(it.t==='air'){ R.score++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak); }
+        else if(it.t==='trig'){ R.lives--; R.streak = 0; flash = .35; }
+        else { R.lives = Math.min(5, R.lives+1); R.water++; }
+        hud(); check();
+      } else if(!it.done && it.y > H+20){
+        it.done = true;
+        if(it.t==='air') R.streak = 0; else if(it.t==='trig'){ R.dodged++; check(); }
+      }
+    }
+    items = items.filter(i => !i.done);
+    if(R.lives <= 0) end();
+  }
+  function draw(){
+    const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0E211D'); g.addColorStop(1,'#16302B');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '30px serif';
+    for(const it of items) ctx.fillText(it.t==='air'?'🍃':it.t==='trig'?'💨':'💧', it.x, it.y);
+    ctx.beginPath(); ctx.arc(px, PY, 28, 0, 7);
+    ctx.fillStyle = flash>0 ? '#C1503C' : '#4E9C86'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(243,246,244,.7)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(px-8, PY-8, 7, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+  }
+  function frame(t){
+    if(!run) return;
+    const dt = Math.min(.05, (t-last)/1000); last = t;
+    update(dt); if(run){ draw(); raf = requestAnimationFrame(frame); }
+  }
+
+  function pointer(e){ const r = cv.getBoundingClientRect(); px = Math.max(26, Math.min(W-26, (e.clientX-r.left)/r.width*W)); }
+  cv.addEventListener('pointermove', pointer);
+  cv.addEventListener('pointerdown', pointer);
+  window.addEventListener('keydown', e => { if(['ArrowLeft','ArrowRight'].includes(e.key) && run) e.preventDefault(); keys[e.key] = true; });
+  window.addEventListener('keyup', e => keys[e.key] = false);
+  $('gStart').onclick = start;
+  $('gReset').onclick = () => {
+    if(!confirm('Reset your best score and all achievements?')) return;
+    Object.assign(stats, {best:0, games:0, total:0, dodged:0, water:0}); unlocked = []; save(); renderAch();
+  };
+  renderAch(); hud(); draw();
+})();
+</script>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'theme-toggle';
+  const paint = () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  btn.onclick = () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('breathline:theme', next); }catch(e){}
+    paint();
+  };
+  const nav = document.querySelector('.nav');
+  nav.insertBefore(btn, nav.querySelector('.nav-cta'));
+  paint();
+})();
+</script>
 </body>
 </html>
